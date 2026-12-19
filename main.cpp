@@ -656,7 +656,7 @@ void showIllegal(ostream &out, const Dorm &dorm)
 
 /* ==================== 15. 显示宿舍月度信息 ==================== */
 // 这里也使用 ostream &out，使同一个函数可以用于终端显示和生成报表。   -----ai辅助
-// month 是本次需要显示的月份。
+//流可以选择，输出屏幕或者文件里面
 void showMonth(ostream &out, const Dorm &dorm, int month)
 {
     calculator.setMonth(month);  // 更新全局 calculator 对象内部的计算月份
@@ -801,7 +801,7 @@ void quarterQuery()
 }
 
 
-/* ==================== 19. 生成月度报表 ==================== */!!!!!!!!!!!!!!!!!!!!!
+/* ==================== 19. 生成月度报表 ==================== */
 void exportReport()
 {
     cout << "请输入报表月份(1-12)：";
@@ -811,9 +811,9 @@ void exportReport()
     string filename = "report_" + to_string(month) + ".txt";
     // to_string 将整数转换为 string，例如 3 转为 "3"。字符串拼接
   
-    ofstream fout(filename.c_str()); // c_str() 将 string 转为以空字符结尾的 C 风格字符串指针
+    ofstream fout(filename.c_str()); // c_str() 将 string 转为以空字符结尾的 C 风格字符串指针   ---ai辅助理解
     // 打开相对路径 filename，默认创建或覆盖当前工作目录中的同名报表文件。
-    // 运行时的当前工作目录不一定是 .cpp 源代码所在的目录。
+   
 
     if(!fout)                    // 检查文件能否成功打开
     {
@@ -827,7 +827,7 @@ void exportReport()
 
     calculator.setMonth(month);
 
-    fout << fixed << setprecision(2); // 设置文件中数值显示为小数点后两位
+    fout << fixed << setprecision(2); // 设置文件中数值显示为小数点后两位  ---ai辅助修改润色
 
     fout << "========== 宿舍月度用电报表 ==========" << endl;
     fout << "统计月份：" << month << "月" << endl;
@@ -898,10 +898,10 @@ void showAppliances()
 }
 
 
-/* ==================== 21. 保存宿舍数据 ==================== */！！！！！！！！！！！！！！
+/* ==================== 21. 保存宿舍数据 ==================== */
 // 文件持久化：程序运行时的数组、对象在内存中；程序退出会丢失。
 // 将这些数据写入文本文件，下一次启动便可以重新读取并创建对象。
-// 注意这里保存的是电器的类型、名称、功率等实际数据，而不是电器的内存地址。
+// 注意这里保存的是电器的类型、名称、功率等实际数据，而不是电器的内存地址。   ---ai辅助
 void saveData()
 {
     ofstream fout("dorm_data.txt"); // 打开文件进行写入：不存在则创建，存在则默认覆盖其内容
@@ -961,9 +961,9 @@ void saveData()
 }
 
 
-/* ==================== 22. 加载宿舍数据 ==================== */！！！！！！！！！！！！！！
+/* ==================== 22. 加载宿舍数据 ==================== */
 // 与 saveData 对应，按相同的数据格式读取。
-// 返回 true 表示程序可以继续运行；返回 false 表示文件内容格式错误。
+// 返回 true 表示程序可以继续运行；返回 false 表示文件内容格式错误。   -----ai辅助
 bool loadData()
 {
     ifstream fin("dorm_data.txt"); // 尝试打开宿舍历史数据文件，仅用于读取
@@ -971,7 +971,6 @@ bool loadData()
     if(!fin)                     // 无法打开文件时，按首次运行的情况处理
     {
         return true;
-        // 原代码不区分文件不存在与无权限等其他打开失败原因。
     }
 
     int count;
@@ -1014,7 +1013,7 @@ bool loadData()
 
         int number;              // 临时变量，保存这间宿舍记录的电器数量
 
-        if(!(fin >> number))
+        if(!(fin >> number))  //读取电器数量，为了后续的for遍历
         {
             return false;
         }
@@ -1062,8 +1061,6 @@ bool loadData()
     cout << "历史宿舍数据加载成功！" << endl;
 
     return true;
-    // 如果中途遇到坏数据返回 false，main 会直接退出；
-    // 全局 Dorm 对象析构时会释放之前已成功创建的电器。
 }
 
 
